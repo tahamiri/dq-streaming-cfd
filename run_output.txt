@@ -1,0 +1,35 @@
+Total rows in dq_streaming_cfd.orders: 60000
+
+[STATIC] mined 20 zip patterns from id<12000 (frozen forever)
+[STATIC] eval on 48000 post-training records: {'tp': 1500, 'fp': 10491, 'fn': 0, 'tn': 36009, 'precision': 0.12509382036527394, 'recall': 1.0, 'f1': 0.22237046920168999, 'fp_from_drift': 10491, 'fp_from_unknown_zip': 0}
+
+[ADAPTIVE] re-mined every 6000 records, evaluated per-window then summed:
+  window [12000,18000) patterns=20 tp=198 fp=0 (drift-caused=0) fn=0 precision=1.000 recall=1.000
+  window [18000,24000) patterns=20 tp=186 fp=0 (drift-caused=0) fn=0 precision=1.000 recall=1.000
+  window [24000,30000) patterns=20 tp=184 fp=0 (drift-caused=0) fn=0 precision=1.000 recall=1.000
+  window [30000,36000) patterns=20 tp=177 fp=0 (drift-caused=0) fn=0 precision=1.000 recall=1.000
+  window [36000,42000) patterns=20 tp=188 fp=0 (drift-caused=0) fn=0 precision=1.000 recall=1.000
+  window [42000,48000) patterns=20 tp=201 fp=0 (drift-caused=0) fn=0 precision=1.000 recall=1.000
+  window [48000,54000) patterns=20 tp=191 fp=0 (drift-caused=0) fn=0 precision=1.000 recall=1.000
+  window [54000,60000) patterns=20 tp=175 fp=0 (drift-caused=0) fn=0 precision=1.000 recall=1.000
+[ADAPTIVE] totals across post-training windows: {'tp': 1500, 'fp': 0, 'fn': 0, 'tn': 46500, 'fp_from_drift': 0, 'fp_from_unknown_zip': 0, 'precision': 1.0, 'recall': 1.0, 'f1': 1.0}
+
+=== SUMMARY (post-training-window evaluation, same records for both) ===
+STATIC   : precision=0.125 recall=1.000 f1=0.222  FP=10491 (of which drift-caused=10491)
+ADAPTIVE : precision=1.000 recall=1.000 f1=1.000  FP=0 (of which drift-caused=0)
+
+[ADAPTIVE-LAGGED] mapping mined from window i-1, applied to window i:
+  window [12000,18000) using PREVIOUS window's mapping: tp=198 fp=0 (drift-caused=0) fn=0 precision=1.000 recall=1.000
+  window [18000,24000) using PREVIOUS window's mapping: tp=186 fp=0 (drift-caused=0) fn=0 precision=1.000 recall=1.000
+  window [24000,30000) using PREVIOUS window's mapping: tp=184 fp=1696 (drift-caused=1696) fn=0 precision=0.098 recall=1.000
+  window [30000,36000) using PREVIOUS window's mapping: tp=177 fp=0 (drift-caused=0) fn=0 precision=1.000 recall=1.000
+  window [36000,42000) using PREVIOUS window's mapping: tp=188 fp=0 (drift-caused=0) fn=0 precision=1.000 recall=1.000
+  window [42000,48000) using PREVIOUS window's mapping: tp=201 fp=0 (drift-caused=0) fn=0 precision=1.000 recall=1.000
+  window [48000,54000) using PREVIOUS window's mapping: tp=191 fp=0 (drift-caused=0) fn=0 precision=1.000 recall=1.000
+  window [54000,60000) using PREVIOUS window's mapping: tp=175 fp=0 (drift-caused=0) fn=0 precision=1.000 recall=1.000
+[ADAPTIVE-LAGGED] totals: precision=0.469 recall=1.000 f1=0.639 FP=1696 (of which drift-caused=1696)
+
+=== FINAL THREE-WAY SUMMARY ===
+STATIC          : precision=0.125 recall=1.000 FP=10491
+ADAPTIVE (oracle, same-window): precision=1.000 recall=1.000 FP=0
+ADAPTIVE-LAGGED (realistic)   : precision=0.469 recall=1.000 FP=1696
